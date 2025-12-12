@@ -7,8 +7,8 @@
 
 NAME	= organized
 
-SRC	=	main.c		\
-		utils.c		\
+SRC	=	src/main.c	\
+		src/utils.c	\
 		src/add.c	\
 		src/del.c	\
 		src/disp.c	\

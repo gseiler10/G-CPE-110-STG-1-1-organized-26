@@ -11,10 +11,14 @@
 
 void print_deleted(hardware_t *hw)
 {
-    my_putstr(get_type_name(hw->type));
+    const char *type_name = get_type_name(hw->type);
+
+    if (!type_name || !hw->name)
+        return;
+    my_putstr(type_name);
     my_putstr(" n°");
     my_put_nbr(hw->id);
-    my_putstr(" - \"");
+    my_putstr(" \"");
     my_putstr(hw->name);
     my_putstr("\" deleted.\n");
 }
@@ -23,11 +27,19 @@ int my_atoi(const char *str)
 {
     int result = 0;
     int i = 0;
+    int digit_count = 0;
 
-    while (str[i]) {
+    if (!str)
+        return -1;
+    while (str[i] == ' ')
+        i++;
+    while (str[i] >= '0' && str[i] <= '9') {
         result = result * 10 + (str[i] - '0');
         i++;
+        digit_count++;
     }
+    if (digit_count == 0)
+        return -1;
     return result;
 }
 
@@ -47,6 +59,8 @@ int find_and_delete(workshop_t *workshop, int id)
     hardware_t *current = workshop->list;
     hardware_t *prev = NULL;
 
+    if (id < 0)
+        return 84;
     while (current) {
         if (current->id == id) {
             remove_hardware(&workshop->list, current, prev);
@@ -62,12 +76,21 @@ int del(void *data, char **args)
 {
     workshop_t *workshop = (workshop_t *)data;
     int i = 1;
+    int id_to_del;
 
     if (!args || !args[1])
         return 84;
     while (args[i]) {
-        if (find_and_delete(workshop, my_atoi(args[i])) == 84)
+        if (my_strcmp(args[i], ",") == 0) {
+            i++;
+            continue;
+        }
+        id_to_del = my_atoi(args[i]);
+        if (id_to_del < 0)
             return 84;
+        if (find_and_delete(workshop, id_to_del) == 84) {
+            return 84;
+        }
         i++;
     }
     return 0;

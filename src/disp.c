@@ -13,10 +13,16 @@ int disp(void *data, char **args)
 {
     workshop_t *workshop = (workshop_t *)data;
     hardware_t *current = workshop->list;
+    const char *type_name;
 
     (void)args;
     while (current) {
-        my_putstr(get_type_name(current->type));
+        type_name = get_type_name(current->type);
+        if (!type_name || !current->name) {
+            current = current->next;
+            continue;
+        }
+        my_putstr(type_name);
         my_putstr(" n°");
         my_put_nbr(current->id);
         my_putstr(" - \"");

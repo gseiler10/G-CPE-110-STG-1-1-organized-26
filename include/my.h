@@ -31,5 +31,6 @@ char **my_str_to_word_array(const char *str);
 char *my_strcat(char *dest, const char *src);
 int my_strcmp(const char *s1, const char *s2);
 int my_putnewstr(char const *str);
+char *my_strdup(const char *src);
 
 #endif
